@@ -41,6 +41,7 @@ function Project({ project, index }) {
             <ul className="bullet-list">{project.work.map(item => <li key={item}>{item}</li>)}</ul>
             {project.outcome && <><h4>Results</h4><p>{project.outcome}</p></>}
             {project.relevance && <><h4>Skills demonstrated</h4><p>{project.relevance}</p></>}
+            {project.research && <><h4>Research proposals</h4><p>These improvements were researched and proposed separately from the Packet Tracer implementation.</p><ul className="bullet-list">{project.research.map(item => <li key={item}>{item}</li>)}</ul></>}
           </div>
           {project.evidence && <div className="evidence"><h4>Project evidence</h4><p className="muted">Screenshots from my report. Open an image for the full-size view.</p><div className="evidence-grid">{project.evidence.map(item => <figure key={item.src}>
             <a href={item.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size image: ${item.caption}`}><img src={item.src} alt={item.alt} loading="lazy" /></a>
