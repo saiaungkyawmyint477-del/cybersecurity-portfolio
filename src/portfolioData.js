@@ -1,33 +1,27 @@
 export const skillGroups = [
   {
-    title: 'Programming and web development',
-    items: ['Python', 'JavaScript', 'HTML and CSS'],
-    tools: 'React, Tailwind CSS, Git, VS Code',
+    title: 'Programming',
+    items: ['Python', 'JavaScript', 'HTML', 'CSS'],
   },
   {
-    title: 'Networking',
-    items: ['IPv4 subnetting and VLSM', 'VLANs and OSPF', 'DHCP, DNS and NAT / PAT', 'SSH and failover testing'],
-    tools: 'Cisco Packet Tracer',
+    title: 'Cybersecurity tools',
+    items: ['Kali Linux', 'Nmap', 'Gobuster', 'Nikto'],
   },
   {
-    title: 'Security assessment',
-    items: ['System and vulnerability assessment', 'Evidence collection and documentation', 'CVSS assessment and recommended fixes'],
-    tools: 'Kali Linux, Nmap, Gobuster, Nikto',
+    title: 'Networking tools',
+    items: ['Cisco Packet Tracer'],
   },
   {
-    title: 'Digital forensics',
-    items: ['Browser and image artefact analysis', 'Deleted-file and file-slack examination', 'Evidence interpretation and reporting'],
-    tools: 'Autopsy, HxD, Oracle VirtualBox',
+    title: 'Digital forensics tools',
+    items: ['Autopsy', 'HxD'],
   },
   {
-    title: 'Linux system administration',
-    items: ['Static and DHCP client profiles', 'Client connectivity and service checks', 'RAID 5 and persistent mounting'],
-    tools: 'CentOS Stream 9, NetworkManager, mdadm, XFS, VirtualBox',
+    title: 'Systems & virtualisation',
+    items: ['CentOS Stream 9', 'Oracle VirtualBox'],
   },
   {
-    title: 'Access controls and documentation',
-    items: ['Management access restrictions', 'Permitted and denied access tests', 'Verification records and troubleshooting logs'],
-    tools: 'Cisco access lists, SSH, zone-based firewall policies',
+    title: 'Web & development tools',
+    items: ['React', 'Tailwind CSS', 'Git', 'VS Code'],
   },
 ]
 

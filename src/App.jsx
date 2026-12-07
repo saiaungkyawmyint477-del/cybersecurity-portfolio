@@ -70,9 +70,9 @@ function ProjectsPage() {
         <div className="project-list">{projects.map((project, index) => <Project key={project.id} project={project} index={index} />)}</div>
       </section>
       <section id="skills" className="content-section" aria-labelledby="skills-heading">
-        <div className="section-heading"><div><p className="eyebrow">02 / CAPABILITIES</p><h2 id="skills-heading">Skills & tools</h2></div><p>Technical foundations developed through coursework, laboratory exercises, and project work.</p></div>
-        <div className="skill-grid">{skillGroups.map(group => <article key={group.title} className="skill-card"><h3>{group.title}</h3><ul className="bullet-list">{group.items.map(item => <li key={item}>{item}</li>)}</ul><p className="tool-line">{group.tools}</p></article>)}</div>
-        <div className="people-skills"><h3>Working with others</h3><div><p><strong>Teamwork.</strong> Collaborated with classmates on group projects and combined findings into shared reports.</p><p><strong>Communication.</strong> Presented project findings in class and explained the results to classmates.</p><p><strong>Problem-solving.</strong> Investigated network configuration issues in labs and resolved sound and display issues at work.</p></div></div>
+        <div className="section-heading"><div><p className="eyebrow">02 / CAPABILITIES</p><h2 id="skills-heading">Skills & tools</h2></div><p>Programming languages, platforms, and tools I use.</p></div>
+        <div className="skill-grid">{skillGroups.map(group => <article key={group.title} className="skill-card"><h3>{group.title}</h3><ul className="skill-list">{group.items.map(item => <li key={item}>{item}</li>)}</ul></article>)}</div>
+        <div className="people-skills"><h3>Professional skills</h3><ul className="skill-list"><li>Teamwork</li><li>Communication</li><li>Problem-solving</li></ul></div>
       </section>
     </>
   )
