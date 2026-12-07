@@ -19,10 +19,6 @@ export const skillGroups = [
     title: 'Systems & virtualisation',
     items: ['CentOS Stream 9', 'Oracle VirtualBox'],
   },
-  {
-    title: 'Web & development tools',
-    items: ['React', 'Tailwind CSS', 'Git', 'VS Code'],
-  },
 ]
 
 export const projects = [
