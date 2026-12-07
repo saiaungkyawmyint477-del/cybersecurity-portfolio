@@ -32,9 +32,60 @@ const skillGroups = [
     items: ['Browser and image artefact analysis', 'Deleted-file and file-slack examination', 'Evidence interpretation and reporting'],
     tools: 'Autopsy, HxD, Oracle VirtualBox',
   },
+  {
+    title: 'Linux system administration',
+    items: ['Static and DHCP client profiles', 'Client connectivity and service checks', 'RAID 5 and persistent mounting'],
+    tools: 'CentOS Stream 9, NetworkManager, mdadm, XFS, VirtualBox',
+  },
+  {
+    title: 'Access controls and documentation',
+    items: ['Management access restrictions', 'Permitted and denied access tests', 'Verification records and troubleshooting logs'],
+    tools: 'Cisco access lists, SSH, zone-based firewall policies',
+  },
 ]
 
 const projects = [
+  {
+    id: 'network-security',
+    category: 'NETWORK SECURITY',
+    title: 'Secure enterprise network (NWS)',
+    context: 'Individual academic assignment · Cisco Packet Tracer',
+    summary: 'Configured access restrictions, network segmentation, and redundant paths in a simulated enterprise network. Tested permitted and denied access and documented troubleshooting and recovery.',
+    tags: ['Access controls', 'Zone-based firewall', 'HSRP'],
+    work: [
+      'Separated management and user VLANs from a DMZ, and configured zone-based firewall policies, SSH-only management access, and source-based access lists.',
+      'Verified that a management client could SSH to a distribution switch while a user-VLAN client was refused. Recorded the tests as evidence of the access restriction.',
+      'Configured HSRP, OSPF, and primary/backup ISP paths. Tested web, email, and PAT operation during primary-link failure and checked recovery.',
+      'Investigated DHCP reply and FTP data-connection problems, adjusted the relevant policies, and recorded the checks and retest results in a troubleshooting log.',
+    ],
+    outcome: 'The report records 24 verification checks covering configuration, access restrictions, services, and failover. The work was completed in a Packet Tracer simulation.',
+    relevance: 'Checking access against defined rules, documenting evidence, and investigating service issues: foundations relevant to access reviews and operational support.',
+    evidence: [
+      { src: '/projects/nws-ssh-allowed.webp', alt: 'Packet Tracer management PC successfully connected to the distribution switch using SSH.', caption: 'Permitted access: management client reaches the switch CLI.' },
+      { src: '/projects/nws-ssh-blocked.webp', alt: 'Packet Tracer user PC receives Connection refused by remote host when attempting SSH to the distribution switch.', caption: 'Denied access: the user-VLAN client cannot open the same SSH connection.' },
+      { src: '/projects/nws-topology.webp', alt: 'Supplied Packet Tracer topology with management and user devices, distribution switches, firewalls, a DMZ, and primary and backup ISP paths.', caption: 'Supplied lab topology used for my configuration and testing.' },
+    ],
+  },
+  {
+    id: 'linux-administration',
+    category: 'LINUX SYSTEM ADMINISTRATION',
+    title: 'Linux client and RAID 5 (SADS)',
+    context: 'Group academic project · My contribution: client VM and storage',
+    summary: 'Prepared a CentOS Stream 9 client, documented connectivity and service checks, and configured a three-disk RAID 5 array with persistent mounting.',
+    tags: ['CentOS Stream 9', 'NetworkManager', 'mdadm / XFS'],
+    work: [
+      'Configured the client hostname and separate static and DHCP NetworkManager profiles in an isolated VirtualBox network, retaining a fallback configuration.',
+      'Documented client-side ping, SSH, Apache, and DHCP-reservation checks. The DHCP service and server-side reservation were configured by a teammate.',
+      'Created a three-disk software RAID 5 array with mdadm, formatted it with XFS, and configured UUID-based mounting in /etc/fstab.',
+      'Checked array health and read/write operation, validated mounting before reboot, and documented the post-reboot array and mount checks.',
+    ],
+    outcome: 'The supplied screenshots show a clean RAID 5 array with three active members and the XFS filesystem mounted at /raid5. The report records client service tests and persistent-mount verification.',
+    relevance: 'Systematic system checks, configuration documentation, and troubleshooting. My contribution covered client and storage administration within the group project.',
+    evidence: [
+      { src: '/projects/sads-raid-health.webp', alt: 'mdadm output showing RAID level 5, clean state, three active devices, and zero failed devices.', caption: 'Array health: three active members and zero failed devices.' },
+      { src: '/projects/sads-reboot-check.webp', alt: 'Linux lsblk and proc mdstat output showing the XFS RAID array mounted at raid5 and all three members active.', caption: 'Documented post-reboot check: the array is active and mounted at /raid5.' },
+    ],
+  },
   {
     id: 'enterprise-network',
     category: 'NETWORKING',
@@ -104,7 +155,7 @@ export default function App() {
             <div className="min-w-0">
               <h1 id="intro-heading" className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">Sai Aung Kyaw Myint</h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-700">
-                Cybersecurity & Digital Forensics student at Temasek Polytechnic, graduating in 2028. Seeking a cybersecurity internship to apply my skills in vulnerability assessment, networking, and digital forensics.
+                Cybersecurity & Digital Forensics student at Temasek Polytechnic, graduating in 2028. My projects cover network access controls, Linux system administration, security assessment, and digital forensics. I am interested in applying these foundations to identity and access management, system support, and governance, risk and compliance.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href="#projects" className={`rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800 ${focusRing}`}>Explore my projects</a>
@@ -116,7 +167,7 @@ export default function App() {
 
         <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-6 pt-16">
           <h2 id="projects-heading" className="mt-2 text-3xl font-bold tracking-tight">Selected projects</h2>
-          <p className="mt-3 max-w-3xl leading-relaxed text-slate-600">Practical work from my diploma studies.</p>
+          <p className="mt-3 max-w-3xl leading-relaxed text-slate-600">Academic projects showing my contribution, testing evidence, and lessons from troubleshooting. Start with NWS and SADS for examples of access controls and system support.</p>
           <div className="mt-8 grid gap-6 lg:grid-cols-3">
             {projects.map((project) => (
               <article key={project.id} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
@@ -128,10 +179,25 @@ export default function App() {
                   {project.tags.map((tag) => <li key={tag} className="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-800">{tag}</li>)}
                 </ul>
                 <details className="mt-6 border-t border-slate-100 pt-4">
-                  <summary className={`cursor-pointer rounded font-semibold text-blue-800 ${focusRing}`}>My contribution</summary>
+                  <summary className={`cursor-pointer rounded font-semibold text-blue-800 ${focusRing}`}>My contribution &amp; evidence</summary>
                   <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-relaxed text-slate-600">
                     {project.work.map((item) => <li key={item}>{item}</li>)}
                   </ul>
+                  {project.outcome && <p className="mt-4 text-sm leading-relaxed text-slate-600"><span className="font-semibold text-slate-900">Results: </span>{project.outcome}</p>}
+                  {project.relevance && <p className="mt-4 text-sm leading-relaxed text-slate-600"><span className="font-semibold text-slate-900">What this demonstrates: </span>{project.relevance}</p>}
+                  {project.evidence && (
+                    <div className="mt-5 space-y-5">
+                      <p className="text-sm font-semibold text-slate-900">Evidence from my project report</p>
+                      {project.evidence.map((item) => (
+                        <figure key={item.src}>
+                          <a href={item.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size image: ${item.caption}`} className={`block rounded-lg ${focusRing}`}>
+                            <img src={item.src} alt={item.alt} loading="lazy" className="h-auto w-full rounded-lg border border-slate-200" />
+                          </a>
+                          <figcaption className="mt-2 text-xs leading-relaxed text-slate-500">{item.caption} Select the image to view full size.</figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  )}
                 </details>
               </article>
             ))}
