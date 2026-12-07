@@ -24,7 +24,7 @@ const skillGroups = [
   },
   {
     title: 'Security assessment',
-    items: ['Service discovery and enumeration', 'Web vulnerability validation', 'CVSS assessment and remediation reporting'],
+    items: ['System and vulnerability assessment', 'Evidence collection and documentation', 'CVSS assessment and recommended fixes'],
     tools: 'Kali Linux, Nmap, Gobuster, Nikto',
   },
   {
@@ -68,7 +68,7 @@ const projects = [
     tags: ['Autopsy', 'HxD', 'Evidence analysis'],
     work: [
       'Examined image and thumbnail artefacts, browser history, cached HTML, and selected file-slack data using Autopsy and HxD.',
-      'Documented negative findings and evidential limits, distinguishing user-profile activity from proof of who operated the device.',
+      'Worked with classmates to combine findings into a team report, documenting evidential limits and distinguishing user-profile activity from proof of who operated the device.',
     ],
   },
 ]
@@ -104,7 +104,7 @@ export default function App() {
             <div className="min-w-0">
               <h1 id="intro-heading" className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">Sai Aung Kyaw Myint</h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-700">
-                Year 2 cybersecurity student at Temasek Polytechnic, seeking an internship in network security or penetration testing. Also interested in SOC analysis.
+                Cybersecurity & Digital Forensics student at Temasek Polytechnic, graduating in 2028. Seeking a cybersecurity internship to apply my skills in vulnerability assessment, networking, and digital forensics.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href="#projects" className={`rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800 ${focusRing}`}>Explore my projects</a>
@@ -139,7 +139,8 @@ export default function App() {
         </section>
 
         <section id="skills" aria-labelledby="skills-heading" className="scroll-mt-6 pt-16">
-          <h2 id="skills-heading" className="mt-2 text-3xl font-bold tracking-tight">Technical skills</h2>
+          <h2 id="skills-heading" className="mt-2 text-3xl font-bold tracking-tight">Skills</h2>
+          <p className="mt-3 max-w-3xl leading-relaxed text-slate-600">Alongside my technical skills, I work with classmates on group projects, present findings in class, and explain results clearly. My work experience has also developed my practical problem-solving skills.</p>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {skillGroups.map((group) => (
               <article key={group.title} className="rounded-2xl border border-slate-200 bg-white p-6">
@@ -157,10 +158,10 @@ export default function App() {
           <h2 id="experience-heading" className="mt-2 text-3xl font-bold tracking-tight">Work experience</h2>
           <article className="mt-7 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
             <h3 className="text-xl font-bold">Sheraton Tower Hotel</h3>
-            <p className="mt-3 font-semibold text-blue-800">Audio visual support · Two years of experience</p>
+            <p className="mt-3 font-semibold text-blue-800">Audio visual support · May 2025–present</p>
             <ul className="mt-4 max-w-3xl list-disc space-y-3 pl-5 leading-relaxed text-slate-600">
-              <li>Supported audio visual delivery for more than 200 weddings.</li>
-              <li>Resolved technical issues affecting sound systems and visual displays.</li>
+              <li>Supported audio visual delivery for more than 200 weddings and for conference meetings.</li>
+              <li>Troubleshot and resolved sound system and visual display issues during weddings and conferences.</li>
             </ul>
           </article>
         </section>
@@ -172,6 +173,7 @@ export default function App() {
               <p className="text-sm font-semibold text-blue-700">2025–PRESENT · EXPECTED GRADUATION 2028</p>
               <h3 className="mt-2 text-xl font-bold">Temasek Polytechnic</h3>
               <p className="mt-2 text-slate-600">Diploma in Cybersecurity &amp; Digital Forensics · Singapore</p>
+              <p className="mt-3 leading-relaxed text-slate-600"><span className="font-semibold">Relevant modules: </span>Enterprise Networking; Servers Administration and Security; Forensics in Digital Security; Ethical Hacking.</p>
             </article>
           </div>
           <p className="mt-5 text-sm text-slate-600"><span className="font-semibold">Languages: </span>Burmese, English, and Chinese.</p>
